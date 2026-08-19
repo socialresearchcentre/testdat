@@ -13,6 +13,17 @@ test_that("basic examples", {
   expect_failure(expect_binary_vars(c("cyl", "am"), data = mtcars))
 })
 
+test_that("expect_make works with a pre-defined named function", {
+  chk_binary <- function(x) {
+    suppressWarnings(as.integer(x) %in% 0:1)
+  }
+
+  expect_binary <- expect_make(chk_binary)
+
+  expect_success(expect_binary(vs, data = mtcars))
+  expect_failure(expect_binary(cyl, data = mtcars))
+})
+
 test_that("automatically generated expectations", {
   my_dates <- data.frame(
     yyyymmdd_bad = c("20200101", "20200101", "20200102", "20200103", "2020003"),
