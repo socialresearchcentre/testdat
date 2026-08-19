@@ -36,7 +36,7 @@ expect_make <- function(func,
                         env = caller_env()) {
 
   enfunc <- enexpr(func)
-  args <- formals(eval_tidy(enfunc))[-1] %>% as.list
+  args <- formals(eval_tidy(enfunc, env = env))[-1] %>% as.list
   args_list <- set_names(lapply(names(args), parse_expr))
 
   if (all)
